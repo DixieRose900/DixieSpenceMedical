@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Dixie Spence – Medical File Packet</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --bg: #f3f5f9;
+      --card-bg: #ffffff;
+      --accent: #1f4f7b;
+      --accent-soft: #e0ebf7;
+      --border-soft: #d3d8e3;
+      --text-main: #1f2933;
+      --text-muted: #6b7280;
+      --danger: #b91c1c;
+      --success: #166534;
+      --shadow-soft: 0 10px 25px rgba(15, 23, 42, 0.12);
+      --radius-lg: 10px;
+      --radius-pill: 999px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top left, #e5edf7 0, #f3f5f9 40%, #eef2f7 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      gap: 20px;
+      max-width: 1200px;
+      width: 100%;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      background: rgba(15, 23, 42, 0.96);
+      color: #e5e7eb;
+      border-radius: 18px;
+      padding: 20px 18px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      position: sticky;
+      top: 24px;
+      max-height: calc(100vh - 48px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.4);
+    }
+
+    .brand-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 20%, #93c5fd, #1d4ed8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #eff6ff;
+      font-weight: 700;
+      font-size: 18px;
+      box-shadow: 0 0 0 2px rgba(191, 219, 254, 0.4);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-text span:first-child {
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #9ca3af;
+    }
+
+    .brand-text span:last-child {
+      font-size: 15px;
+      font-weight: 600;
+      color: #e5e7eb;
+    }
+
+    .sidebar-section-title {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #9ca3af;
+      margin: 14px 4px 6px;
+    }
+
+    .nav-list {
+      list-style: none;
+      margin-bottom: 10px;
+    }
+
+    .nav-item {
+      margin-bottom: 4px;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 9px;
+      border-radius: 8px;
+      font-size: 13px;
+      color: #e5e7eb;
+      text-decoration: none;
+      transition: background 0.15s ease, transform 0.05s ease;
+    }
+
+    .nav-link span.icon {
+      width: 18px;
+      text-align: center;
+      opacity: 0.8;
+    }
+
+    .nav-link:hover {
+      background: rgba(148, 163, 184, 0.18);
+      transform: translateX(1px);
+    }
+
+    .nav-link.active {
+      background: linear-gradient(135deg, #1d4ed8, #0f766e);
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.45);
+    }
+
+    .nav-link.active span.label {
+      font-weight: 600;
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(15, 23, 42, 0.7);
+      color: #e5e7eb;
+      font-size: 11px;
+      margin-top: auto;
+      margin-bottom: 6px;
+    }
+
+    .badge-pill span.dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.25);
+    }
+
+    .sidebar-footer {
+      font-size: 11px;
+      color: #9ca3af;
+      line-height: 1.4;
+      border-top: 1px dashed rgba(148, 163, 184, 0.4);
+      padding-top: 8px;
+      margin-top: 8px;
+    }
+
+    /* Main content */
+    .main {
+      background: rgba(248, 250, 252, 0.96);
+      border-radius: 18px;
+      padding: 20px 22px 24px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .header-left {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .file-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+    }
+
+    .file-title {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .file-subtitle {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .header-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: flex-end;
+    }
+
+    .tag {
+      padding: 4px 9px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-soft);
+      background: #f9fafb;
+      font-size: 11px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tag strong {
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .tag.status {
+      border-color: rgba(22, 163, 74, 0.4);
+      background: #ecfdf3;
+      color: var(--success);
+    }
+
+    .tag.critical {
+      border-color: rgba(220, 38, 38, 0.4);
+      background: #fef2f2;
+      color: var(--danger);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .btn {
+      border-radius: var(--radius-pill);
+      border: none;
+      padding: 6px 12px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.05s ease, box-shadow 0.1s ease, background 0.1s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #1d4ed8, #0f766e);
+      color: #eff6ff;
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.35);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid var(--border-soft);
+      color: var(--text-muted);
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.35);
+    }
+
+    .btn-ghost:hover {
+      background: #e5e7eb;
+      box-shadow: none;
+    }
+
+    /* Cards / sections */
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 14px;
+      border: 1px solid var(--border-soft);
+      padding: 14px 14px 12px;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.06);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 8px;
+    }
+
+    .card-title {
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+    }
+
+    .card-meta {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 11px;
+    }
+
+    .pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    .card-body {
+      font-size: 13px;
+      color: var(--text-main);
+      line-height: 1.5;
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 8px 12px;
+      margin-bottom: 6px;
+    }
+
+    .field-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+    }
+
+    .field-value {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-main);
+    }
+
+    .divider {
+      border-top: 1px dashed var(--border-soft);
+      margin: 8px 0;
+    }
+
+    .section-title {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .section-block {
+      margin-bottom: 8px;
+    }
+
+    .section-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .muted {
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+
+    ul.bullet-list {
+      margin-left: 16px;
+      margin-top: 4px;
+      margin-bottom: 4px;
+    }
+
+    ul.bullet-list li {
+      margin-bottom: 3px;
+    }
+
+    .signature-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .signature-block {
+      border-top: 1px solid var(--border-soft);
+      padding-top: 6px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .signature-name {
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .legal-note {
+      font-size: 11px;
+      color: var(--text-muted);
+      border-radius: 10px;
+      border: 1px dashed var(--border-soft);
+      background: #f9fafb;
+      padding: 8px 9px;
+      margin-top: 6px;
+    }
+
+    /* Long-form sections */
+    .long-section {
+      margin-top: 4px;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .long-section h4 {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+      margin-top: 8px;
+      margin-bottom: 4px;
+    }
+
+    .long-section p {
+      margin-bottom: 6px;
+    }
+
+    .long-section ul {
+      margin-left: 18px;
+      margin-bottom: 6px;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      body {
+        padding: 12px;
+      }
+      .layout {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        position: static;
+        max-height: none;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .brand {
+        width: 100%;
+      }
+      .sidebar-section-title {
+        display: none;
+      }
+      .nav-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+      }
+      .nav-item {
+        margin-bottom: 0;
+      }
+      .badge-pill,
+      .sidebar-footer {
+        width: 100%;
+      }
+      .main {
+        padding: 16px;
+      }
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .layout {
+        max-width: 100%;
+      }
+      .sidebar {
+        display: none;
+      }
+      .main {
+        box-shadow: none;
+        border-radius: 0;
+      }
+      .btn-row {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <!-- SIDEBAR NAV -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">HS</div>
+        <div class="brand-text">
+          <span>San Andreas</span>
+          <span>Health Services Authority</span>
+        </div>
+      </div>
+
+      <div class="sidebar-section-title">File navigation</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+          <a href="#overview" class="nav-link active">
+            <span class="icon">📁</span>
+            <span class="label">Overview</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="#clinical-summary" class="nav-link">
+            <span class="icon">🩺</span>
+            <span class="label">Clinical Summary</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="#audiology" class="nav-link">
+            <span class="icon">🎧</span>
+            <span class="label">Audiology & Hearing</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="#driving" class="nav-link">
+            <span class="icon">🚗</span>
+            <span class="label">Driving & Safety</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="#mental-health" class="nav-link">
+            <span class="icon">🧠</span>
+            <span class="label">Mental Health</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="#policies" class="nav-link">
+            <span class="icon">📜</span>
+            <span class="label">Policies & Access</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="#legal" class="nav-link">
+            <span class="icon">⚖️</span>
+            <span class="label">Legal & Consent</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="#signatures" class="nav-link">
+            <span class="icon">✒️</span>
+            <span class="label">Signatures</span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="badge-pill">
+        <span class="dot"></span>
+        <span>Verified medical record – for EMS & PD use only</span>
+      </div>
+
+      <div class="sidebar-footer">
+        This document is intended for in‑character use by licensed EMS, approved PD personnel, and the courts of San Andreas.
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+      <!-- HEADER -->
+      <header class="header">
+        <div class="header-left">
+          <div class="file-label">Confidential medical dossier</div>
+          <div class="file-title">Dixie Spence</div>
+          <div class="file-subtitle">
+            Comprehensive medical evaluation packet – prepared for EMS, PD, and judicial reference.
+          </div>
+        </div>
+        <div class="header-right">
+          <div class="tag-row">
+            <div class="tag status">
+              <strong>Status:</strong> Cleared with conditions
+            </div>
+            <div class="tag">
+              <strong>DOB:</strong> 09 / 24 / 1988
+            </div>
+            <div class="tag">
+              <strong>File date:</strong> 05 / 01 / 2026
+            </div>
+            <div class="tag">
+              <strong>MRN:</strong> SPN‑0924‑1988
+            </div>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-primary" onclick="window.print()">
+              🖨 Print / Save as PDF
+            </button>
+            <button class="btn btn-ghost" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+              ⬆ Back to top
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- TOP GRID -->
+      <section id="overview" class="grid">
+        <!-- Patient snapshot -->
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Patient snapshot</div>
+              <div class="card-meta">Core identifying information</div>
+            </div>
+            <div class="pill">
+              <span class="pill-dot"></span>
+              Active file
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="field-grid">
+              <div>
+                <div class="field-label">Full name</div>
+                <div class="field-value">Dixie Spence</div>
+              </div>
+              <div>
+                <div class="field-label">Date of birth</div>
+                <div class="field-value">09 / 24 / 1988</div>
+              </div>
+              <div>
+                <div class="field-label">Primary ID</div>
+                <div class="field-value">SA‑ID‑SPN‑0924</div>
+              </div>
+              <div>
+                <div class="field-label">Prepared by</div>
+                <div class="field-value">Dr. Rowan Mercer, MD – San Andreas Health Services Authority</div>
+              </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="section-block">
+              <div class="section-title">Summary status</div>
+              <p>
+                Dixie Spence has undergone a comprehensive medical and functional evaluation, including physical health,
+                autoimmune status, audiology, mental health screening, and functional capacity as it relates to driving,
+                work, and public safety. She is considered medically stable with specific accommodations and conditions
+                outlined in this packet. Her primary conditions include systemic lupus erythematosus and bilateral
+                high‑frequency sensorineural hearing loss, both of which impact her stamina, sensory processing, and
+                response to high‑stress environments.
+              </p>
+            </div>
+
+            <div class="section-block">
+              <div class="section-title">Intended use</div>
+              <p class="muted">
+                This packet is intended to guide EMS treatment decisions, PD interactions, and judicial review where
+                Dixie’s medical status, functional limitations, or accommodations are relevant to safety, liability, or
+                reasonable adjustments. It should be read as a clinical and functional overview, not as a character
+                reference or legal argument.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Flags & conditions -->
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Flags & conditions</div>
+              <div class="card-meta">At‑a‑glance risk and clearance</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="section-block">
+              <div class="section-title">Risk level</div>
+              <ul class="bullet-list">
+                <li><strong>Immediate risk to self/others:</strong> Low</li>
+                <li><strong>Driving risk:</strong> Cleared with conditions</li>
+                <li><strong>Use of force considerations:</strong> Sensory impairment, possible delayed response to verbal commands</li>
+              </ul>
+            </div>
+
+            <div class="section-block">
+              <div class="section-title">Key accommodations</div>
+              <ul class="bullet-list">
+                <li>Allow extra processing time when giving verbal instructions, especially in loud or chaotic scenes.</li>
+                <li>Prefer clear, direct, face‑to‑face communication where possible.</li>
+                <li>When safe, confirm understanding by having her repeat critical instructions back.</li>
+                <li>Document any use of restraints or force with reference to known sensory and medical context.</li>
+              </ul>
+            </div>
+
+            <div class="section-block">
+              <div class="section-title">Emergency notes</div>
+              <p class="muted">
+                In emergency situations, EMS and PD should prioritize life‑saving care. Where feasible, reference this
+                packet for known conditions, medication history, and communication needs. If Dixie appears slow to
+                respond or confused in a high‑stimulus environment, consider sensory overload or fatigue before assuming
+                non‑compliance.
+              </p>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- CLINICAL SUMMARY -->
+      <section id="clinical-summary" class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Clinical summary</div>
+            <div class="card-meta">Narrative overview of medical status</div>
+          </div>
+        </div>
+        <div class="card-body long-section">
+          <p>
+            Dixie Spence presents with a combination of chronic autoimmune and sensory conditions that impact her daily
+            functioning, communication, and response to high‑stress environments. Her primary medical diagnosis is
+            <strong>systemic lupus erythematosus (SLE)</strong>, a chronic autoimmune disorder characterized by episodic
+            flares, fatigue, joint pain, and variable neurological and sensory symptoms. While her lupus is currently
+            considered <strong>clinically stable</strong>, she experiences intermittent symptom spikes that can affect
+            stamina, reaction time, and cognitive processing under stress.
+          </p>
+          <p>
+            She also has <strong>bilateral high‑frequency sensorineural hearing loss</strong>, confirmed through
+            audiological evaluation. This type of hearing loss affects her ability to detect higher‑pitched sounds,
+            distinguish speech in noisy environments, and process rapid or overlapping verbal instructions. In chaotic
+            scenes, sirens, radio chatter, and multiple speakers can significantly reduce her comprehension. This is a
+            <strong>permanent sensory impairment</strong>, not a behavioral issue, and it directly affects how she
+            receives and responds to commands from EMS or law enforcement.
+          </p>
+          <p>
+            Despite these conditions, Dixie demonstrates <strong>good insight</strong>, <strong>stable mental health</strong>,
+            and <strong>appropriate judgment</strong>. She does not exhibit signs of acute psychiatric instability,
+            psychosis, or risk to herself or others. Her emotional regulation is generally strong, though she may become
+            overwhelmed in overstimulating environments. When this occurs, she benefits from brief pauses, clear
+            communication, and reduced sensory load.
+          </p>
+          <p>
+            Functionally, Dixie is capable of independent living, employment, and driving, with
+            <strong>reasonable accommodations</strong>. She is medically cleared to operate a standard motor vehicle
+            <strong>with conditions</strong>, including avoiding driving during lupus flares, extreme fatigue, or after
+            any episode that could impair alertness. Her sensory impairment may cause delayed reaction to auditory cues
+            such as sirens; however, she compensates well with visual scanning and situational awareness.
+          </p>
+          <p>
+            Overall, Dixie is considered <strong>medically stable</strong>, <strong>low‑risk</strong>, and
+            <strong>fully capable</strong> of participating in daily activities, emergency interactions, and legal
+            processes when her accommodations are respected. Her conditions primarily affect
+            <strong>communication</strong>, <strong>sensory processing</strong>, and <strong>stress response</strong>,
+            and these factors should guide EMS and PD interactions. With appropriate adjustments — such as face‑to‑face
+            communication, clear phrasing, and allowing a moment for processing — she responds reliably and
+            cooperatively.
+          </p>
+          <p>
+            This summary should be used to inform medical care, de‑escalation strategies, and safety assessments,
+            ensuring that her sensory and autoimmune conditions are understood in context rather than misinterpreted as
+            non‑compliance or behavioral issues.
+          </p>
+        </div>
+      </section>
+
+      <!-- AUDIOLOGY -->
+      <section id="audiology" class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Audiology & hearing profile</div>
+            <div class="card-meta">Hearing, sensory processing, and communication</div>
+          </div>
+        </div>
+        <div class="card-body long-section">
+          <h4>Hearing status</h4>
+          <p>
+            Audiological evaluation confirms that Dixie has <strong>bilateral high‑frequency sensorineural hearing loss</strong>.
+            This means that while she may hear many everyday sounds, she has difficulty detecting and distinguishing
+            higher‑pitched sounds and speech, especially in environments with background noise. Sirens, overlapping
+            voices, radio chatter, and shouted commands can become distorted or partially unintelligible.
+          </p>
+          <p>
+            In quiet, one‑on‑one settings, Dixie can generally follow conversation without significant difficulty,
+            particularly when she can see the speaker’s face and body language. In chaotic or loud environments, her
+            comprehension drops, and she may miss key words, misinterpret tone, or require repetition. This is a
+            <strong>sensory limitation</strong>, not defiance or selective hearing.
+          </p>
+
+          <h4>Communication recommendations</h4>
+          <ul>
+            <li>Face Dixie when speaking whenever possible; avoid shouting directly into her ear.</li>
+            <li>Use clear, direct language and avoid rapid strings of multiple commands.</li>
+            <li>In high‑stress or noisy environments, consider briefly reducing competing noise (e.g., radio volume) when safe.</li>
+            <li>When instructions are critical (e.g., “Do not move,” “Hands up,” “Walk toward me”), ask her to repeat them back if time and safety allow.</li>
+            <li>Written or visual reinforcement (notes, gestures, pointing) can be helpful in non‑emergent situations.</li>
+          </ul>
+
+          <h4>Implications for PD & EMS</h4>
+          <p>
+            PD and EMS should be aware that delayed responses, apparent hesitation, or requests for repetition may be
+            due to hearing and sensory processing limitations rather than intentional non‑compliance. In particular,
+            overlapping commands from multiple officers or providers are likely to be confusing and less effective.
+          </p>
+          <p>
+            When safe, designate a single primary speaker to give commands or instructions. If Dixie appears confused or
+            non‑responsive, consider whether she has actually heard and processed the instruction before escalating
+            force or assuming resistance.
+          </p>
+        </div>
+      </section>
+
+      <!-- DRIVING & SAFETY -->
+      <section id="driving" class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Driving & public safety clearance</div>
+            <div class="card-meta">Fitness to drive and safety conditions</div>
+          </div>
+        </div>
+        <div class="card-body long-section">
+          <h4>Driving clearance</h4>
+          <p>
+            Based on current evaluation, Dixie is <strong>medically cleared</strong> to operate a standard motor vehicle
+            under defined conditions. Her lupus is stable, and there is no evidence of uncontrolled seizures, recurrent
+            loss of consciousness, or severe cognitive impairment that would independently disqualify her from driving.
+          </p>
+          <p>
+            Her bilateral high‑frequency hearing loss does introduce some risk related to auditory cues (e.g., sirens,
+            horns, shouted warnings). However, she demonstrates adequate compensatory strategies, including increased
+            visual scanning, mirror use, and situational awareness. When she is not in a flare state and is adequately
+            rested, her overall driving risk is considered <strong>acceptable with conditions</strong>.
+          </p>
+
+          <h4>Conditions & restrictions</h4>
+          <ul>
+            <li>She should not drive while under the influence of sedating medications, alcohol, or illicit substances.</li>
+            <li>She should avoid driving during significant lupus flares, extreme fatigue, or after acute medical episodes.</li>
+            <li>Any episode involving loss of consciousness, seizure‑like activity, or major neurological change should trigger re‑evaluation.</li>
+            <li>She should exercise extra caution in high‑stimulus environments (e.g., heavy traffic, emergency scenes) and rely on visual cues.</li>
+          </ul>
+
+          <h4>Guidance for PD</h4>
+          <p>
+            In traffic stops or collision investigations, PD may reference this clearance to understand that Dixie’s
+            medical conditions are <strong>managed</strong> and that she is not inherently unfit to drive. However, if
+            she appears acutely impaired, intoxicated, or medically unstable, standard enforcement and medical protocols
+            should apply.
+          </p>
+          <p>
+            If there is concern that a recent medical event (e.g., loss of consciousness, severe flare) contributed to a
+            collision or unsafe driving, PD may document the incident and, where appropriate, request follow‑up
+            evaluation through the San Andreas Health Services Authority.
+          </p>
+        </div>
+      </section>
+
+      <!-- MENTAL HEALTH -->
+      <section id="mental-health" class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Mental health & behavioral considerations</div>
+            <div class="card-meta">Screening, stability, and interaction guidance</div>
+          </div>
+        </div>
+        <div class="card-body long-section">
+          <h4>Screening & status</h4>
+          <p>
+            Dixie has been screened for acute psychiatric risk, including suicidality, psychosis, and severe mood
+            instability. At the time of this evaluation, there is <strong>no evidence</strong> of active suicidal
+            ideation, homicidal ideation, or psychotic symptoms. She demonstrates coherent thought processes, intact
+            orientation, and appropriate affect.
+          </p>
+          <p>
+            She does experience understandable emotional stress related to her chronic medical conditions and life
+            circumstances, but this does not currently rise to the level of a primary psychiatric disorder requiring
+            involuntary intervention. She benefits from supportive communication, clear expectations, and being treated
+            with respect and dignity.
+          </p>
+
+          <h4>Behavioral considerations</h4>
+          <ul>
+            <li>May become overwhelmed in chaotic, loud, or overstimulating environments.</li>
+            <li>Responds better to calm, direct communication than to raised voices or rapid, overlapping commands.</li>
+            <li>May need a brief moment to process instructions, especially when fatigued or in pain.</li>
+            <li>Is generally cooperative when she understands what is being asked and why.</li>
+          </ul>
+
+          <h4>Risk assessment</h4>
+          <p>
+            Overall psychiatric risk is assessed as <strong>low</strong> at this time. If PD or EMS encounter a
+            significant change in behavior — such as disorganized speech, apparent hallucinations, or expressed intent
+            to harm herself or others — they should treat this as a new, acute presentation and follow standard
+            psychiatric evaluation protocols.
+          </p>
+        </div>
+      </section>
+
+      <!-- POLICIES & ACCESS -->
+      <section id="policies" class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Policies, access & information sharing</div>
+            <div class="card-meta">How EMS and PD may use this file</div>
+          </div>
+        </div>
+        <div class="card-body long-section">
+          <h4>Access scope</h4>
+          <p>
+            This file may be accessed by:
+          </p>
+          <ul>
+            <li>Licensed EMS personnel directly involved in Dixie’s care.</li>
+            <li>Sworn law enforcement officers where her medical status is directly relevant to safety, liability, or an active investigation.</li>
+            <li>Judicial officers and court staff when medical status is material to a case.</li>
+          </ul>
+
+          <h4>Use limitations</h4>
+          <p>
+            Information in this packet should be used to:
+          </p>
+          <ul>
+            <li>Inform medical decision‑making and scene management.</li>
+            <li>Guide reasonable accommodations and de‑escalation strategies.</li>
+            <li>Clarify functional capacity in legal or administrative proceedings.</li>
+          </ul>
+          <p>
+            It should <strong>not</strong> be used to:
+          </p>
+          <ul>
+            <li>Harass, target, or discriminate against Dixie.</li>
+            <li>Justify excessive force or punitive treatment.</li>
+            <li>Be shared casually or outside of official duties.</li>
+          </ul>
+
+          <h4>Record handling</h4>
+          <p>
+            This document should be treated as a confidential medical record. Copies, screenshots, or digital
+            reproductions should only be made when necessary for official EMS, PD, or court use. Any sharing beyond
+            those purposes should be considered a breach of medical privacy within the jurisdiction of San Andreas.
+          </p>
+        </div>
+      </section>
+
+      <!-- LEGAL & CONSENT -->
+      <section id="legal" class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Legal notices & consent</div>
+            <div class="card-meta">Disclaimers, consent, and jurisdiction</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="legal-note">
+            <strong>In‑character use only.</strong> This document exists solely for roleplay purposes within the
+            jurisdiction of San Andreas. It does not represent real‑world medical advice, diagnosis, or legal guidance.
+          </div>
+
+          <div class="long-section">
+            <h4>Patient consent</h4>
+            <p>
+              Dixie Spence has provided informed consent for evaluation and limited disclosure of this medical packet to
+              authorized EMS personnel, sworn law enforcement officers, and judicial authorities. This evaluation was
+              conducted by <strong>Dr. Rowan Mercer, MD</strong>, Internal Medicine & Autoimmune Disorders, San Andreas
+              Health Services Authority.
+            </p>
+
+            <h4>Disclosure to law enforcement</h4>
+            <p>
+              Law enforcement may reference this file only when Dixie’s medical status is directly relevant to safety,
+              liability, or an active investigation. Requests for clarification or additional medical information should
+              be directed to <strong>Dr. Rowan Mercer, MD</strong> or the San Andreas Health Services Authority.
+            </p>
+
+            <h4>Amendments & updates</h4>
+            <p>
+              This medical packet remains valid until superseded by a new evaluation. Updates may be issued by
+              <strong>Dr. Rowan Mercer, MD</strong> or another licensed physician within the San Andreas Health Services
+              Authority. When multiple versions exist, the most recent dated version should be considered controlling.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SIGNATURES -->
+      <section id="signatures" class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Signatures & verification</div>
+            <div class="card-meta">Attestation of accuracy and review</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="signature-row">
+            <div class="signature-block">
+              <div class="signature-name">Dr. Rowan Mercer, MD</div>
+              <div>Internal Medicine & Autoimmune Disorders</div>
+              <div>San Andreas Health Services Authority</div>
+              <div>Date: 05 / 01 / 2026</div>
+            </div>
+            <div class="signature-block">
+              <div class="signature-name">Dixie Spence</div>
+              <div>Patient acknowledgment</div>
+              <div>Date: 05 / 01 / 2026</div>
+            </div>
+            <div class="signature-block">
+              <div class="signature-name">__________________________</div>
+              <div>Agency reviewer (optional)</div>
+              <div>Date: ____ / ____ / ______</div>
+            </div>
+          </div>
+
+          <div class="legal-note">
+            By referencing this document, EMS and PD acknowledge that they will use the information in good faith,
+            within the scope of their duties, and in alignment with departmental policy and applicable law.
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // Simple active link handling
+    const links = document.querySelectorAll('.nav-link');
+    links.forEach(link => {
+      link.addEventListener('click', () => {
+        links.forEach(l => l.classList.remove('active'));
+        link.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>
